@@ -161,5 +161,7 @@ public static class PsyduckYellowEncounterSearch
         }
         if (!pk.IsNicknamed && pk.Species < PsyduckYellowExpanded.SpeciesNames.Length)
             pk.Nickname = PsyduckYellowExpanded.SpeciesNames[pk.Species];
+        PsyduckYellowGifts.Apply(pk, source);
+        pk.ResetPartyStats(); // again with the game's own base stats: the retail tables have no row for its newer species
     }
 }

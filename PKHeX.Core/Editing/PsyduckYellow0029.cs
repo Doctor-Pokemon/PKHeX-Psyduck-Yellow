@@ -63,6 +63,9 @@ public static partial class PsyduckYellow0029
         CreateKantoGift(614, 140, 20), CreateKantoGift(616, 140, 20), CreateKantoGift(746, 140, 20), CreateKantoGift(748, 140, 20),
         CreateKantoGift(930, 140, 20), CreateKantoGift(931, 140, 20), CreateKantoGift(932, 140, 20), CreateKantoGift(933, 140, 20),
         CreateKantoGift(1587, 140, 20), CreateKantoGift(1588, 140, 20), CreateKantoGift(1589, 140, 20), CreateKantoGift(1590, 140, 20),
+        // Cubone (Lisa), ROM 0623+: the Pokémon Tower 6F scene gives a level 20 female Lisa (species 540; nature Lonely or Quirky, all IVs 31) met in Pokémon Tower (location 70); rebuilt later at Mr. Fuji's house (location 142) with the level her experience gives, see PsyduckYellowLegality.IsMatch
+        CreateKantoGift(540, 70, 20), // (female, Lonely or Quirky: checked in PsyduckYellowLegality.IsMatch; a fixed gender here would make the generator loop, the retail Gen 4 table has no row 540)
+        CreateStaticBattle(539, 70, 35), // Marowak (Cathy), the Tower ghost: level 35, always female, Serious (Timid and Rock Head when caught as a trainer's Pokémon), Soothe Bell
     ];
     private static EncounterStatic4 CreateStaticBattle(ushort species, byte location, byte level) => new(GameVersion.HG)
     {
@@ -112,6 +115,9 @@ public static partial class PsyduckYellow0029
         foreach (var species in tower)
             AddLevels(list, species, 232);
         AddLevels(list, (ushort)Species.Latios, 140); // Steven Stone's event: the static battle outside the Pewter City museum (the game version branch of the script gives Latios in HeartGold), scaled like the other static legendaries
+        AddLevels(list, (ushort)Species.Spiritomb, 206); // ROM 0683+: the Odd Keystone's Spiritomb in the Burned Tower basement, scaled like the other static legendaries
+        foreach (byte spot in (byte[])[198, 200, 210, 214, 216, 221, 224])
+            AddFixed(list, (ushort)(Species.Gimmighoul + 50), spot, 50); // the daily Gimmighoul spots (level 50; engine species id = National Dex + 50)
         // fixed-level static battles: Shaymin in Bill's Garden (ROM 0459+, location 68 'Bill's Garden', level 70, after all nine Grass starters are caught);
         // the second-Hall-of-Fame spots of ROMs 0313-0458: Cresselia on Route 25 (location 173) and Shaymin in the Johto National Park (location 207), level 100 (Pokémon caught there stay legal)
         AddFixed(list, (ushort)Species.Shaymin, 68, 70);

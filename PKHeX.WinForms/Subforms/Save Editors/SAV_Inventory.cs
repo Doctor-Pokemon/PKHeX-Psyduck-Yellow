@@ -333,6 +333,11 @@ public sealed partial class SAV_Inventory : Form
     private void UpdateSprite(DataGridViewCellCollection cells, int itemID)
     {
         var context = Origin.Context;
+        if (itemID != 0 && Origin is SAV4HGSS { IsExpandedEngine: true } && PsyduckYellowItemSprites.Get(itemID) is { } picture)
+        {
+            cells[ColumnSprite].Value = picture;
+            return;
+        }
         itemID = ItemConverter.GetItemDisplay(itemID, context);
         cells[ColumnSprite].Value = itemID == 0 ? _none : SpriteUtil.Spriter.GetItemSprite(itemID, context);
     }

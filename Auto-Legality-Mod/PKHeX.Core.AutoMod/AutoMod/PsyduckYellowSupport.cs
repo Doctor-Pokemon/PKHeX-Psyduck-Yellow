@@ -83,6 +83,7 @@ public static class PsyduckYellowSupport
                 PsyduckYellowEncounterSearch.AdaptToGame(pk, enc);
                 pk.Species = species;
                 pk.Nickname = PsyduckYellowExpanded.SpeciesNames[species];
+                PsyduckYellowGifts.Apply(pk, enc); // Lisa's and Cathy's own names and values
                 pk.HealPP();
                 pk.ResetPartyStats();
                 pk.RefreshChecksum();

@@ -1330,7 +1330,7 @@ public partial class SAVEditor : UserControl, ISlotViewer<PictureBox>, ISaveFile
         B_JPEG.Visible = B_OpenLinkInfo.Visible = B_OpenSuperTraining.Visible = B_OUTPasserby.Visible = sav is ISaveBlock6Main;
         B_OpenBoxLayout.Visible = sav is IBoxDetailName;
         B_MyWallpaper.Visible = sav is SAV3RSBox;
-        B_OpenWondercards.Visible = sav is IMysteryGiftStorageProvider;
+        B_OpenWondercards.Visible = sav is IMysteryGiftStorageProvider && sav is not SAV4PY; // Psyduck Yellow keeps its crafting material counters in the Mystery Gift card area
         B_OpenHallofFame.Visible = sav is ISaveBlock6Main or SAV7 or SAV3 { IsMisconfiguredSize: false } or SAV1;
         B_OpenOPowers.Visible = sav is ISaveBlock6Main;
         B_OpenPokedex.Visible = sav.HasPokeDex;

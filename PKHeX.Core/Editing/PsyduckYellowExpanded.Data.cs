@@ -68,7 +68,7 @@ public static partial class PsyduckYellowExpanded
     }
     /// <summary>Species of the project without a national sprite: their pictures are b_py{index} / a_py{index} (see CustomSpriteBase).</summary>
     public const ushort CustomSpriteBase = 20000;
-    public static readonly string[] CustomSpriteNames = ["Brawleon", "Venomeon", "Duneon", "Zephyreon", "Chryseon", "Strateon", "Wraitheon", "Wyrmeon", "Ferreon", "Stellareon", "Raptozolt", "Dracosaur", "Dunklevish", "Arctosaur"];
+    public static readonly string[] CustomSpriteNames = ["Brawleon", "Venomeon", "Duneon", "Zephyreon", "Chryseon", "Strateon", "Wraitheon", "Wyrmeon", "Ferreon", "Stellareon", "Raptozolt", "Dracosaur", "Dunklevish", "Arctosaur", "Marowak (Cathy)", "Cubone (Lisa)"];
 
     public static ushort GetDisplaySpecies(ushort species)
     {

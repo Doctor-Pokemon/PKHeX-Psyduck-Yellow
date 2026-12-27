@@ -12,6 +12,9 @@ def names(i):
 personal=ndspy.narc.NARC(rom.getFileByName('a/0/0/2')).files;items=ndspy.narc.NARC(rom.getFileByName('a/0/1/7')).files;addons=ndspy.narc.NARC(rom.getFileByName('a/0/2/8')).files
 assert len(personal)>=1565 and all(len(v)==44 for v in personal);assert len(addons[7])>=len(personal)*2
 species,moves,abilities,itemnames=[names(i) for i in [237,750,720,222]]
+# rows 539 / 540 are Marowak (Cathy) and Cubone (Lisa): the game's own text calls them plain Marowak / Cubone, which would look like duplicates of the national ones in every list, so PKHeX labels them
+for _row,(_was,_label) in {539:('Marowak','Marowak (Cathy)'),540:('Cubone','Cubone (Lisa)')}.items():
+  if species[_row]==_was: species[_row]=_label
 pockets=[[] for _ in range(8)]
 for i,v in enumerate(items):
  if i and any(v):

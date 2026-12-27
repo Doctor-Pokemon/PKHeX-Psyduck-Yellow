@@ -67,9 +67,11 @@ public static class PsyduckYellowLegality
             2 => pi.EngineAbility2,
             _ => pi.EngineAbility1,
         };
+        // the hidden ability is stored as the ability byte itself (an Ability Patch, a scripted gift or a Pokémon of a trainer): the personality only chooses between slots 1 and 2
+        var isHidden = pi.EngineHiddenAbility != 0 && pk.Ability == pi.EngineHiddenAbility;
         if (pk.Ability != expected && !(pk.Ability == pi.EngineAbility1 || pk.Ability == pi.EngineAbility2 || pk.Ability == pi.EngineHiddenAbility))
             la.AddLine(Severity.Invalid, LegalityCheckResultCode.AbilityMismatch, CheckIdentifier.Ability);
-        else if (pk.Ability != expected)
+        else if (pk.Ability != expected && !isHidden)
             la.AddLine(Severity.Invalid, LegalityCheckResultCode.AbilityMismatchPID, CheckIdentifier.Ability);
 
         // 4. Gender against the species' ratio
@@ -93,7 +95,7 @@ public static class PsyduckYellowLegality
         if (pk.IsEgg)
         {
             // an egg is always the base species of its line
-            if (PsyduckYellowExpanded.GetDirectPreEvolutions(species).Length == 0)
+            if (PsyduckYellowExpanded.CanHatch(species))
                 best = (new EncounterEgg4(species, GameVersion.HG), [species], 0, true);
             return best;
         }
@@ -102,7 +104,7 @@ public static class PsyduckYellowLegality
             // hatched: it started as the base species of its line, with the egg moves of that species
             foreach (var root in PsyduckYellowExpanded.GetLine(species))
             {
-                if (PsyduckYellowExpanded.GetDirectPreEvolutions(root).Length != 0 || !PsyduckYellowExpanded.TryGetPath(root, species, out var eggPath, out var eggMin))
+                if (!PsyduckYellowExpanded.CanHatch(root) || !PsyduckYellowExpanded.TryGetPath(root, species, out var eggPath, out var eggMin))
                     continue;
                 var eggScore = (pk.CurrentLevel >= eggMin ? 0 : 100) + GetMoveResults(pk, eggPath, true).Count(r => !r.Valid);
                 if (eggScore >= bestScore)
@@ -138,6 +140,10 @@ public static class PsyduckYellowLegality
         {
             EncounterSlot4 slot => slot.Location == pk.MetLocation && pk.MetLevel >= slot.LevelMin, // no upper bound: the game raises wild levels as the player progresses
             EncounterStatic4 { IsRoaming: true } roamer => roamer.Level == pk.MetLevel && pk.MetLocation != 0, // a roamer is met on any route
+            // Cubone (Lisa): always female, Lonely or Quirky; met in the Tower at level 20, or rebuilt at Mr. Fuji's house (location 142) at the level of her experience
+            EncounterStatic4 { Species: PsyduckYellowExpanded.LisaSpecies } lisa => pk.MetLocation is 70 or 142 && pk.MetLevel >= lisa.Level && pk.Gender == 1 && !pk.IsShiny && pk.Nature is Nature.Lonely or Nature.Quirky, // never shiny (eggs are judged separately and may be)
+            // Marowak (Cathy) in the Tower: level 35, always female, Serious (wild catch) or Timid (caught as a trainer's Pokémon)
+            EncounterStatic4 { Species: PsyduckYellowExpanded.CathySpecies } cathy => cathy.Location == pk.MetLocation && pk.MetLevel == cathy.Level && pk.Gender == 1 && !pk.IsShiny && pk.Nature is Nature.Serious or Nature.Timid,
             EncounterStatic4 st => st.Location == pk.MetLocation && st.Level == pk.MetLevel,
             _ => false,
         };

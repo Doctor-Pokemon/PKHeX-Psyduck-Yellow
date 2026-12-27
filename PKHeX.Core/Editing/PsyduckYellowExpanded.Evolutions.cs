@@ -20,10 +20,14 @@ public static partial class PsyduckYellowExpanded
     /// <summary>Evolutions of an internal species (forms are part of the target).</summary>
     public static EvolutionEdge[] GetEvolutions(ushort species) => species < EvolutionData.Value.Length ? EvolutionData.Value[species] : [];
 
+    /// <summary>Rows of Marowak (Cathy), Cubone (Lisa) and the ordinary Cubone.</summary>
+    public const ushort CathySpecies = 539, LisaSpecies = 540, CuboneSpecies = 104;
+
     /// <summary>The species that evolve directly into the given one.</summary>
     /// <summary>The species can come out of an egg of the game's shared Day Care: the base species of its line (babies included) whose egg group is not Undiscovered. The starter line never breeds.</summary>
     public static bool CanHatch(ushort species)
         => species != 0 && species < Personal.Count && GetDirectPreEvolutions(species).Length == 0 && !IsStarterSpecies(species)
+           && species != CuboneSpecies // the game's egg table makes every Cubone-line egg Cubone (Lisa), never the ordinary Cubone
            && Personal[species].EggGroup1 != 15 && Personal[species].EggGroup2 != 15;
 
     public static ushort[] GetDirectPreEvolutions(ushort species) => species < PreEvolutionData.Value.Length ? PreEvolutionData.Value[species] : [];

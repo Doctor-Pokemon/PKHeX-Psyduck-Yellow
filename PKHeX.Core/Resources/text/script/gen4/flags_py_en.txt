@@ -232,7 +232,7 @@
 1806	t	Had Bird Keeper Jose 2nd Rematch
 1962	t	Had Bird Keeper Jose 3rd Rematch
 2746	s	Learned trendy phrase (Today)
-0x964	s	Game Clear (Yellow: Champion beaten)
+0x964	s	Game Clear (Yellow: Champion beaten; Lavender shows the Kanto Radio Tower)
 0x9D6	*	Optional feature switch
 0xA60	g	Route 2: Flash received
 0xA70	s	Rocket Hideout: Giovanni hidden
@@ -298,7 +298,7 @@
 0xB5C	s	Opening: Lab Oak hidden
 0xB5E	s	Opening: Town Oak hidden
 0xB5F	s	Opening: Rival hidden
-0x93D	s	Silph Co.: Event flag
+0x93D	s	Silph Co.: old Card Key ball flag (unused since ROM 0504)
 0x954	h	Pokémon Mansion / Rocket Hideout: Item ball
 0x956	s	Victory Road: Barrier 1 open
 0x957	s	Victory Road: Barrier 2 open
@@ -400,3 +400,17 @@
 0xAC5	h	Legendary spot hidden (recomputed on map entry): Mesprit (Lake of Rage)
 0xAC6	h	Legendary spot hidden (recomputed on map entry): Azelf (Union Cave)
 0xAC7	h	Embedded Tower: legendary visitor hidden (recomputed on map entry)
+0xADD	h	Silph Co. 7F: BLUE hidden (recomputed on map entry)
+0xAE2	h	Viridian City: Zander (gives the Trainer Journal) hidden (recomputed on map entry)
+0x31C	s	Kanto Safari Zone: Safari Game running
+0x31D	g	Kanto Safari Zone: Fishing Guru gave HM03 (Surf)
+0x18C	h	Kanto Safari Zone (Center): Nugget ball taken
+0x18D	h	Kanto Safari Zone (East): Full Restore ball taken
+0x18E	h	Kanto Safari Zone (East): Max Potion ball taken
+0x18F	h	Kanto Safari Zone (East): Carbos ball taken
+0x230	h	Kanto Safari Zone (North): Protein ball taken
+0x231	h	Kanto Safari Zone (West): Max Potion ball taken
+0x232	h	Kanto Safari Zone (West): TM Double Team ball taken
+0x233	h	Kanto Safari Zone (West): Max Revive ball taken
+0x31E	h	Kanto Safari Zone (West): Gold Teeth ball taken
+0x31F	h	Silph Co. 6F: Card Key ball taken

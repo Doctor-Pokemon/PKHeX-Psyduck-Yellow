@@ -9,18 +9,20 @@ from pathlib import Path
 import ndspy.rom,ndspy.narc
 rom=ndspy.rom.NintendoDSRom.fromFile(sys.argv[1])
 narc=ndspy.narc.NARC(rom.getFileByName('a/0/3/4'))
-out=bytearray(struct.pack('<H',len(narc.files)))
+files=list(narc.files)
+while len(files[-1])!=56: files.pop()                    # the game appends its own non-species table after the species records
+out=bytearray(struct.pack('<H',len(files)))
 total=0
-for sp,f in enumerate(narc.files):
+for sp,f in enumerate(files):
     f=bytes(f); assert len(f)==56 and f[54:]==b'\0\0',sp
     rows=[]
     for i in range(9):
         m,p,t=struct.unpack_from('<3H',f,i*6)
         if m==0: break
-        assert m<256 and (t&0x7FF)<len(narc.files),(sp,m,t)
+        assert m<256 and (t&0x7FF)<len(files),(sp,m,t)
         rows.append((m,p,t))
     total+=len(rows)
     out+=struct.pack('<B',len(rows))+b''.join(struct.pack('<BHH',*r) for r in rows)
 dest=Path(__file__).resolve().parents[2]/'PKHeX.Core/Resources/byte/evolution_psyduck_expanded'
 dest.write_bytes(out)
-print(len(narc.files),'species',total,'evolutions',len(out),'bytes ->',dest)
+print(len(files),'species',total,'evolutions',len(out),'bytes ->',dest)

@@ -29,4 +29,12 @@
     </EmbeddedResource>
   </ItemGroup>
 
+  <ItemGroup Condition="Exists('Resources\psyduck_items.zip')">
+    <EmbeddedResource Include="Resources\psyduck_items.zip" LogicalName="psyduck_items.zip" />
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('Resources\psyduck_items_game.zip')">
+    <EmbeddedResource Include="Resources\psyduck_items_game.zip" LogicalName="psyduck_items_game.zip" />
+  </ItemGroup>
+
 </Project>
