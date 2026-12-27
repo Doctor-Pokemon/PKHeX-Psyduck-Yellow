@@ -65,6 +65,7 @@ public static partial class PsyduckYellow0029
         CreateKantoGift(1587, 140, 20), CreateKantoGift(1588, 140, 20), CreateKantoGift(1589, 140, 20), CreateKantoGift(1590, 140, 20),
         // Cubone (Lisa), ROM 0623+: the Pokémon Tower 6F scene gives a level 20 female Lisa (species 540; nature Lonely or Quirky, all IVs 31) met in Pokémon Tower (location 70); rebuilt later at Mr. Fuji's house (location 142) with the level her experience gives, see PsyduckYellowLegality.IsMatch
         CreateKantoGift(540, 70, 20), // (female, Lonely or Quirky: checked in PsyduckYellowLegality.IsMatch; a fixed gender here would make the generator loop, the retail Gen 4 table has no row 540)
+        CreateKantoGift(330, 136, 100), // ROM 0704+: the Flygon given in Blackthorn City after the Mega Flygon battle
         CreateStaticBattle(539, 70, 35), // Marowak (Cathy), the Tower ghost: level 35, always female, Serious (Timid and Rock Head when caught as a trainer's Pokémon), Soothe Bell
     ];
     private static EncounterStatic4 CreateStaticBattle(ushort species, byte location, byte level) => new(GameVersion.HG)

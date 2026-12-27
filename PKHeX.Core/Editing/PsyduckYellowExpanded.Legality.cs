@@ -28,7 +28,9 @@ public static partial class PsyduckYellowExpanded
     /// <summary>Pokedex identities of the nine new Eeveelutions (ids 501-509; the ordinary Stellareon, id 500, is a real species).</summary>
     public const ushort DexIdentityFirst = 501;
     /// <summary>Mega rows of the starter versions (they carry the base species' name).</summary>
-    private static readonly ushort[] NewMegaSpecies = [1554, 1555, 1556, 1557, 1558, 1559, 1583, 1584, 1585, MegaTyphlosion];
+    private static readonly ushort[] NewMegaSpecies = [1554, 1555, 1556, 1557, 1558, 1559, 1583, 1584, 1585, MegaTyphlosion, MegaFlygon];
+    /// <summary>Row of the custom Mega Flygon (Flygonite, ROM 0702; ability 314 Desert Spirit).</summary>
+    public const ushort MegaFlygon = 1314;
     /// <summary>Row of the custom Mega Typhlosion (Typhlosionite, ROM 0140); it carries Typhlosion's name and sprite.</summary>
     public const ushort MegaTyphlosion = 1586;
 
@@ -178,6 +180,7 @@ public static partial class PsyduckYellowExpanded
         StarterPsyduck or MegaPsyduck => (ushort)Species.Psyduck,
         >= StarterLineFirst and <= StarterLineLast => LineBases[(species - StarterLineFirst) / 2],
         MegaTyphlosion => (ushort)Species.Typhlosion,
+        MegaFlygon => (ushort)Species.Flygon,
         Novareon => (ushort)Species.Umbreon, // the regular Novareon (Eevee + Sandwich), stat-wise an Umbreon stand-in
         _ => species,
     };
